@@ -1,3 +1,7 @@
 export function Created1() {
-  return;
+  return (
+    <div>
+      <div></div>
+    </div>
+  );
 }
