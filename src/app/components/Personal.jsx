@@ -4,6 +4,7 @@ import {
   NativeSelectOption,
 } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 export function Personal({ onNext, onBack }) {
   return (
@@ -45,7 +46,7 @@ export function Personal({ onNext, onBack }) {
         </Button>
 
         <Button className="flex-1" onClick={onNext}>
-          Continue →
+          Continue <ArrowRight />
         </Button>
       </div>
     </div>

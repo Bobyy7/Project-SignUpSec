@@ -7,8 +7,18 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { CloudUpload, User } from "lucide-react";
+import { useState } from "react";
 
-export function Profile({ onBack }) {
+export function Profile({ onNext, onBack }) {
+  const [imageURL, setimageURL] = useState("");
+  const handleImageUpload = (event) => {
+    const file = event.target.files[0];
+
+    if (!file) return null;
+    const url = URL.createObjectURL(file);
+    setimageURL(url);
+  };
   return (
     <div className="w-full max-w-lg space-y-5">
       <div>
@@ -18,30 +28,25 @@ export function Profile({ onBack }) {
 
       <Empty>
         <EmptyHeader>
-          <EmptyMedia variant="icon" />
+          <EmptyMedia className="w-44 h-44" variant="icon">
+            {imageURL ? (
+              <img src={imageURL} alt="" />
+            ) : (
+              <div>
+                <User />
+              </div>
+            )}
+          </EmptyMedia>
           <EmptyTitle>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-cloud-upload preview-icon"
-            >
-              <path d="M12 13v8" />
-              <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" />
-              <path d="m9 16 3-3 3 3" />
-            </svg>
+            <CloudUpload />
           </EmptyTitle>
           <EmptyDescription>Click to Upload or drag and drop</EmptyDescription>
         </EmptyHeader>
 
         <EmptyContent>
-          <Button>Add data</Button>
+          <Button>
+            <input type="file" onChange={handleImageUpload} />
+          </Button>
         </EmptyContent>
       </Empty>
 
@@ -50,7 +55,7 @@ export function Profile({ onBack }) {
           Back
         </Button>
 
-        <Button>Complete registration</Button>
+        <Button onClick={onNext}>Complete registration</Button>
       </div>
     </div>
   );
