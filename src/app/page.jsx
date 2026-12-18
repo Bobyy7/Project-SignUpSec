@@ -4,7 +4,6 @@ import { Account } from "./components/Account";
 import { Created1 } from "./components/Created1";
 import { Personal } from "./components/Personal";
 import { Profile } from "./components/Profile";
-import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
 export default function Home() {
